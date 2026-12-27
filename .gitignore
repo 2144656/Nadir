@@ -1,0 +1,42 @@
+# Build outputs & release archives
+/build/
+/build-*/
+/build_*/
+/dist/
+*.o
+*.a
+*.so
+*.dylib
+*.exe
+*.out
+
+# Local table packs & verification data (distributed via GitHub Releases, not git)
+/tables/
+/wdl/
+*.rtbw
+*.rtbz
+*.nndec
+*.nndec5
+*.syzbin
+*.r50
+*.pos64
+*.wdl8
+*.wdl5
+*.bin
+*.fq
+*.fmeta
+*.alive
+
+# Python / training artifacts
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# Editor / OS
+.DS_Store
+.vscode/
+.idea/
+*.swp
+*.swo
