@@ -31,9 +31,9 @@ Full 146-class representation cost, dependency closures, and multi-cache probe l
 
 All reported sizes account for **full representation cost** (compiled core + NN + R50 runtime ELF `513.7 KiB`, all 128 compiled symbolic decoder `.o` files, external `.syzbin` / `.nndec` files, Ribbon filters, outlier tables, and `.r50` overlays). Portable scalar C++17 (no AVX2) averages `1,006 ns` Hot / `1,460 ns` Interleaved across all 145 classes.
 
-### Honest Tradeoffs & Known Limitations
+### Tradeoffs & Known Limitations
 
-- **Practical 5-piece endgames are slower than warm Fathom:** Although `nadir` is faster than Fathom across all 145 classes unweighted, the 21 most common real-game 5-piece endgames (`KRPvKR`, `KQPvKQ`, `KBPvKR`, `KNPvKR`, `KPPvKR`, `KBPvKP`, `KNPvKP`, `KPPvKP`, `KRPvKP`, `KRPvKQ`, `KBPvKB`, `KBPvKN`, `KNPvKN`, etc. — `233.5 MiB → 42.8 MiB`, `5.46×` smaller) average **`1.64×–1.71×` slower** than Fathom on AVX2 (`1,348` vs `802 ns` Hot; `2,265` vs `1,380 ns` Interleaved; `5,528` vs `3,237 ns` Cold-L3).
+- **Practical 5-piece endgames are slightly slower than warm Fathom:** Although `nadir` is faster than Fathom across all 145 classes unweighted, the 21 most common real-game 5-piece endgames (`KRPvKR`, `KQPvKQ`, `KBPvKR`, `KNPvKR`, `KPPvKR`, `KBPvKP`, `KNPvKP`, `KPPvKP`, `KRPvKP`, `KRPvKQ`, `KBPvKB`, `KBPvKN`, `KNPvKN`, etc. — `233.5 MiB → 42.8 MiB`, `5.46×` smaller) average **`1.64×–1.71×` slower** than Fathom on AVX2 (`1,348` vs `802 ns` Hot; `2,265` vs `1,380 ns` Interleaved; `5,528` vs `3,237 ns` Cold-L3).
 - **Mode-A tail latencies (`p99`):** Median (`p50`) latencies on neural and Tier-3 Rule-50 classes are ~`480–1,100 ns`, but `p99` spikes to **`14–84 µs`** (vs Fathom's `2–3 µs`) on rare ambiguous positions that fall back to 1-ply minimax over quiet moves.
 - **Runtime RAM & startup:** External tables expand to **`83.6 MiB` RSS** (unbounded) / **`89.3 MiB` RSS** (+Rule-50) in RAM after `init()` (peak `122 MiB` during parallel init; `4.97 MiB` built-in only). Eager `init()` takes **`~169 ms`** multi-threaded (`~462 ms` single-threaded) and holds all loaded tables in RAM upfront rather than lazy-`mmap`ping on demand.
 - **No ARM64 NEON / AVX-512 SIMD yet:** Without AVX2, the 17 neural 5p classes run scalar C++17 (`~3.3×` slower than AVX2).
